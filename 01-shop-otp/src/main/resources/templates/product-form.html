@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thông tin sản phẩm</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main layout:fragment="content">
+<h1>Thông tin sản phẩm</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<form method="post" th:action="${p.id == null ? '/products/create' : '/products/edit/' + p.id}" enctype="multipart/form-data">
+  <label>Tên<input name="name" required maxlength="255" th:value="${p.name}"></label>
+  <label>Giá<input type="number" step="0.01" min="0" name="price" required th:value="${p.price}"></label>
+  <label>Mô tả<textarea name="description" maxlength="2000" th:text="${p.description}"></textarea></label>
+  <label th:if="${admin}">Chủ sở hữu<select name="userId">
+    <option th:each="a : ${owners}" th:value="${a.id}" th:text="${a.username}" th:selected="${p.owner != null and p.owner.id == a.id}"></option>
+  </select></label>
+  <label>Ảnh (tối đa 3 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+  <div class="row"><button>Lưu</button><a href="/">Hủy</a></div>
+</form>
+</main>
+</body></html>

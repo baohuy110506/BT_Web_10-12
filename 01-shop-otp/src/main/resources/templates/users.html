@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Người dùng</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main layout:fragment="content">
+<h1>Người dùng</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<p th:text="|Tổng tài khoản: ${total}|"></p>
+<form class="row" action="/users"><input name="q" th:value="${q}" placeholder="Tên hoặc email"><button>Tìm kiếm</button>
+<a href="/users/create">Thêm người dùng</a></form>
+<table><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Vai trò</th><th>Sản phẩm</th><th>Thao tác</th></tr></thead>
+<tbody><tr th:each="a : ${items.content}">
+<td><b th:text="${a.username}"></b><br><small th:text="${a.email}"></small></td>
+<td th:text="${a.fullName}"></td><td th:text="${a.roleName + (a.enabled ? '' : ' · Chưa kích hoạt')}"></td>
+<td th:text="${counts[a.id]}"></td>
+<td><div class="row"><a th:href="@{/users/edit/{id}(id=${a.id})}">Sửa</a>
+<form method="post" th:action="@{/users/delete/{id}(id=${a.id})}" onsubmit="return confirm('Xóa tài khoản?')"><button class="danger">Xóa</button></form></div></td>
+</tr></tbody></table>
+<nav><a th:if="${items.hasPrevious()}" th:href="@{/users(q=${q},page=${items.number - 1})}">Trước</a>
+<span th:text="|Trang ${items.number + 1}|"></span>
+<a th:if="${items.hasNext()}" th:href="@{/users(q=${q},page=${items.number + 1})}">Tiếp</a></nav>
+</main>
+</body></html>

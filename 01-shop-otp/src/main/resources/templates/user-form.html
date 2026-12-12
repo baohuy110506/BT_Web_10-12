@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thông tin người dùng</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main layout:fragment="content">
+<h1>Thông tin người dùng</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<form method="post" th:action="${a.id == null ? '/users/create' : '/users/edit/' + a.id}">
+<label>Họ tên<input name="fullName" th:value="${a.fullName}" required></label>
+<label>Tên đăng nhập<input name="username" th:value="${a.username}" required></label>
+<label>Email<input type="email" name="email" th:value="${a.email}" required></label>
+<label>Mật khẩu (để trống khi giữ nguyên)<input type="password" name="password" minlength="6" th:required="${a.id == null}"></label>
+<label>Vai trò<select name="role"><option>ROLE_USER</option><option th:selected="${a.roleName == 'ROLE_ADMIN'}">ROLE_ADMIN</option></select></label>
+<label>Kích hoạt<input type="checkbox" name="enabled" value="true" th:checked="${a.enabled}"></label>
+<div class="row"><button>Lưu</button><a href="/users">Hủy</a></div></form>
+</main>
+</body></html>

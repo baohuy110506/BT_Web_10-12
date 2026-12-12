@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Danh sách sản phẩm</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main layout:fragment="content">
+<h1>Danh sách sản phẩm</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<p>Tổng sản phẩm <b th:text="${items.totalElements}"></b> · Tổng người dùng <b th:text="${totalUsers}"></b></p>
+<form class="row" action="/" method="get">
+  <input name="q" th:value="${q}" placeholder="Tên sản phẩm"><button>Tìm kiếm</button>
+  <a  href="/products/create">Thêm sản phẩm</a>
+</form>
+<table><thead><tr><th>Tên</th><th>Giá</th><th>Chủ sở hữu</th><th>Thao tác</th></tr></thead>
+<tbody><tr th:each="p : ${items.content}">
+  <td><img th:if="${p.imageUrl}" width="56" height="56" th:src="${p.imageUrl}" alt=""> <strong th:text="${p.name}"></strong><small style="display:block" th:text="${p.description}"></small></td>
+  <td th:text="${p.price}"></td>
+  <td th:text="${p.username}"></td>
+  <td><div class="row" >
+    <a th:href="@{/products/edit/{id}(id=${p.id})}">Sửa</a>
+    <form method="post" th:action="@{/products/delete/{id}(id=${p.id})}" onsubmit="return confirm('Xóa sản phẩm?')"><button class="danger">Xóa</button></form>
+  </div></td>
+</tr></tbody></table>
+<p th:if="${items.empty}">Chưa có sản phẩm phù hợp.</p>
+<nav><a th:if="${items.hasPrevious()}" th:href="@{/(q=${q},page=${items.number - 1})}">Trước</a>
+<span th:text="|Trang ${items.number + 1}|"></span>
+<a th:if="${items.hasNext()}" th:href="@{/(q=${q},page=${items.number + 1})}">Tiếp</a></nav>
+</main>
+</body></html>

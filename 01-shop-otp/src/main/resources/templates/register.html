@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đăng ký</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main class="auth">
+<h1>Đăng ký</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<form method="post" th:action="@{/register}">
+<label>Họ tên<input name="fullName" required></label>
+<label>Tên đăng nhập<input name="username" pattern="[A-Za-z0-9_.\-]{3,50}" required></label>
+<label>Email<input type="email" required name="email" th:value="${email}"></label>
+
+<label>Mật khẩu mới<input type="password" name="password" minlength="6" required></label>
+<button>Đăng ký</button>
+
+</form>
+<p><a href="/login">Đăng nhập</a></p>
+<a href="/verify-otp">Đã đăng ký? Xác nhận OTP</a>
+</main>
+</body></html>

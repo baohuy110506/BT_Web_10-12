@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xác nhận đăng ký</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main class="auth">
+<h1>Xác nhận đăng ký</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<form method="post" th:action="@{/verify-otp}">
+
+<label>Email<input type="email" required name="email" th:value="${email}"></label>
+<label>Mã OTP (5 phút)<input name="code" pattern="[0-9]{6}" autocomplete="one-time-code" required></label>
+
+<button>Xác nhận đăng ký</button>
+<button formnovalidate th:formaction="@{/resend-register-otp}">Gửi lại OTP</button>
+</form>
+<p><a href="/login">Đăng nhập</a></p>
+
+</main>
+</body></html>
