@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đăng nhập</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+
+<main class="auth">
+<h1>Đăng nhập</h1>
+<p class="notice" th:if="${message}" th:text="${message}"></p>
+<p th:if="${param.error}">Sai thông tin đăng nhập hoặc tài khoản chưa kích hoạt.</p>
+<p th:if="${param.logout}">Đã đăng xuất.</p>
+<form method="post" th:action="@{/login}">
+  <label>Tên đăng nhập<span th:if="${custom}">hoặc email</span><input name="username" required autocomplete="username"></label>
+  <label>Mật khẩu<input type="password" name="password" required autocomplete="current-password"></label>
+  <button>Đăng nhập</button>
+</form>
+
+</main>
+</body></html>

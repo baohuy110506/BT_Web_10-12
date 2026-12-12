@@ -1,0 +1,10 @@
+<header th:fragment="bar" th:if="${me != null}">
+  <nav><a href="/">Trang chủ</a>
+    <a th:if="${admin}" href="/dashboard">Quản trị</a>
+  </nav>
+  <img width="44" height="44" th:src="${me.images}" alt="Ảnh đại diện">
+  <div><strong th:text="${me.fullName}"></strong>
+    <small th:text="|${me.username} · ${me.email} · ${me.roleName}|"></small>
+  </div>
+  <form method="post" th:action="@{/logout}"><button>Đăng xuất</button></form>
+</header>
