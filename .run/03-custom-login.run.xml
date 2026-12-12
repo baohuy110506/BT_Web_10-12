@@ -1,0 +1,19 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="03-custom-login" type="MavenRunConfiguration" factoryName="Maven">
+    <MavenSettings>
+      <option name="myRunnerParameters">
+        <MavenRunnerParameters>
+          <option name="workingDirPath" value="$PROJECT_DIR$/03-custom-login" />
+          <option name="goals">
+            <list>
+              <option value="clean" />
+              <option value="spring-boot:run" />
+              <option value="-Dspring-boot.run.arguments=--server.address=127.0.0.1" />
+            </list>
+          </option>
+        </MavenRunnerParameters>
+      </option>
+    </MavenSettings>
+    <method v="2" />
+  </configuration>
+</component>

@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="All Spring demos" type="CompoundRunConfigurationType">
+    <toRun name="01-shop-otp" type="MavenRunConfiguration" />
+    <toRun name="02-login-security7" type="MavenRunConfiguration" />
+    <toRun name="03-custom-login" type="MavenRunConfiguration" />
+    <method v="2" />
+  </configuration>
+</component>
